@@ -3,9 +3,21 @@ import { useEffect, useRef } from "react";
 export default function PlayerBar({ beat, playing, onToggle }) {
   const iframeRef = useRef(null);
   const widgetRef = useRef(null);
+  const audioRef = useRef(null);
 
   useEffect(() => {
-    if (!beat || !window.SC) return undefined;
+    const audio = audioRef.current;
+    if (!beat?.preview || !audio) return undefined;
+    if (audio.getAttribute("src") !== beat.preview) {
+      audio.src = beat.preview;
+    }
+    if (playing) audio.play().catch(() => {});
+    else audio.pause();
+    return undefined;
+  }, [beat, playing]);
+
+  useEffect(() => {
+    if (!beat?.soundcloud || !window.SC) return undefined;
     const iframe = iframeRef.current;
     if (!iframe) return undefined;
 
@@ -23,11 +35,12 @@ export default function PlayerBar({ beat, playing, onToggle }) {
   }, [beat]);
 
   useEffect(() => {
+    if (beat?.preview) return;
     const widget = widgetRef.current;
     if (!widget) return;
     if (playing) widget.play();
     else widget.pause();
-  }, [playing]);
+  }, [beat, playing]);
 
   if (!beat) return null;
 
@@ -37,16 +50,23 @@ export default function PlayerBar({ beat, playing, onToggle }) {
         <button className="play-btn" type="button" onClick={onToggle} aria-pressed={playing} aria-label={playing ? `Pause ${beat.title}` : `Play ${beat.title}`}>
           {playing ? "❚❚" : "▶"}
         </button>
+        {beat.cover ? (
+          <span className="player-cover" style={{ backgroundImage: `url(${beat.cover})` }} aria-hidden="true" />
+        ) : null}
         <div>
           <strong>{beat.title}</strong>
           <p className="beat-meta">{beat.bpm} BPM · preview</p>
         </div>
-        <iframe
-          ref={iframeRef}
-          title={`${beat.title} preview`}
-          allow="autoplay"
-          src={`https://w.soundcloud.com/player/?url=${encodeURIComponent(beat.soundcloud)}&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false`}
-        />
+        {beat.preview ? (
+          <audio ref={audioRef} preload="none" />
+        ) : (
+          <iframe
+            ref={iframeRef}
+            title={`${beat.title} preview`}
+            allow="autoplay"
+            src={`https://w.soundcloud.com/player/?url=${encodeURIComponent(beat.soundcloud)}&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false`}
+          />
+        )}
       </div>
     </div>
   );

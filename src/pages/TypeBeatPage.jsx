@@ -41,9 +41,9 @@ export default function TypeBeatPage() {
         <p className="lede">{beat.description}</p>
         <p><strong>{beat.bpm} BPM</strong></p>
         <div className="hero-actions">
-          <a className="btn btn-primary" href={beat.leaseUrl} target="_blank" rel="noreferrer">
+          <Link className="btn btn-primary" to={beat.leaseUrl}>
             Lease this beat
-          </a>
+          </Link>
           <a className="btn btn-secondary" href={beat.youtubeUrl} target="_blank" rel="noreferrer">
             Watch on YouTube
           </a>

@@ -4,6 +4,7 @@ import BeatStore from "../components/BeatStore";
 import CheckoutModal from "../components/CheckoutModal";
 import EmailSignup from "../components/EmailSignup";
 import PlayerBar from "../components/PlayerBar";
+import { FEATURED_BEATS, MORE_BEATS, getStoreBeat } from "../data/beats";
 import { SITE } from "../data/site";
 import { TYPE_BEATS } from "../data/typeBeats";
 import { useStoreConfig } from "../lib/config";
@@ -19,9 +20,15 @@ export default function HomePage() {
     setPageMeta({
       title: "CardoESC Beats | Lease Trap and Type Beats",
       description:
-        "CardoESC beat store. Preview 10 beats and lease for $29.99. Full catalog on Traktrain.",
+        "CardoESC beat store. Preview the newest beats and lease for $29.99. Full catalog on Traktrain.",
       path: "/",
     });
+  }, []);
+
+  useEffect(() => {
+    const leaseId = new URLSearchParams(window.location.search).get("lease");
+    const beat = leaseId ? getStoreBeat(leaseId) : null;
+    if (beat) setCheckout(beat);
   }, []);
 
   function handlePlay(beat) {
@@ -49,17 +56,32 @@ export default function HomePage() {
 
       <div className="wrap">
         <BeatStore
+          beats={FEATURED_BEATS}
           playingId={playing ? current?.id : null}
           onPlay={handlePlay}
           onBuy={setCheckout}
           exclusivesEnabled={config.exclusivesEnabled}
+          title="New beats ready to lease"
+        />
+
+        <BeatStore
+          beats={MORE_BEATS}
+          playingId={playing ? current?.id : null}
+          onPlay={handlePlay}
+          onBuy={setCheckout}
+          exclusivesEnabled={config.exclusivesEnabled}
+          eyebrow="Earlier releases"
+          title="More Beats"
+          lede="The previous store beats are still available to lease."
+          sectionId="more-beats"
+          compact
         />
 
         <section className="section">
-          <p className="eyebrow">More beats</p>
+          <p className="eyebrow">Full catalog</p>
           <h2>Full Catalog</h2>
           <p className="lede">
-            49+ MP3 leases are listed on the CardoESC Traktrain store. This site keeps the 10 beats above, ready to lease.
+            49+ MP3 leases are listed on the CardoESC Traktrain store. The beats above can be leased here.
           </p>
           <div className="hero-actions">
             <Link className="btn btn-primary" to="/catalog">Open Full Catalog</Link>

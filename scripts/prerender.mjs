@@ -11,7 +11,7 @@ const pages = [
     path: "/",
     title: "CardoESC Beats | Lease Trap and Type Beats",
     description:
-      "CardoESC beat store. Preview 10 beats and lease for $29.99. Full catalog on Traktrain.",
+      "CardoESC beat store. Preview the newest beats and lease for $29.99. Full catalog on Traktrain.",
   },
   {
     path: "/catalog",

@@ -16,7 +16,7 @@ export default function AboutPage() {
       <p className="eyebrow">About</p>
       <h1>CardoESC</h1>
       <p className="lede">
-        CardoESC is {SITE.legalName}, a producer making trap, drill, and type beats. This site sells 10 beats as MP3 leases. The wider MP3 catalog is on Traktrain, and new beats go up on YouTube.
+        CardoESC is {SITE.legalName}, a producer making trap, drill, and type beats. This site sells featured beats and earlier releases as MP3 leases. The wider MP3 catalog is on Traktrain, and new beats go up on YouTube.
       </p>
       <div className="hero-actions">
         <a className="btn btn-primary" href={SITE.traktrain} target="_blank" rel="noreferrer">Traktrain</a>
