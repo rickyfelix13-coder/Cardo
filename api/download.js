@@ -1,7 +1,12 @@
-import { createReadStream, existsSync } from "fs";
-import { basename, join } from "path";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
+import { get } from "@vercel/blob";
+import {
+  blobPathForDownload,
+  contentTypeForFile,
+  downloadFileName,
+} from "./_lib/files.js";
 import { verifyDownload } from "./_lib/tokens.js";
-import { guidePath } from "./_lib/files.js";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
@@ -16,18 +21,31 @@ export default async function handler(req, res) {
     return;
   }
 
-  const filePath =
-    data.file === "guide"
-      ? guidePath()
-      : join(process.cwd(), "private", "beats", basename(data.file));
-
-  if (!existsSync(filePath)) {
-    res.status(404).json({ error: "The file for this order is not uploaded yet." });
+  const pathname = blobPathForDownload(data.file);
+  if (!pathname) {
+    res.status(403).json({ error: "This download link is invalid or expired." });
     return;
   }
 
-  const filename = data.file === "guide" ? "the-discipline-blueprint.pdf" : basename(data.file);
-  res.setHeader("Content-Type", data.file === "guide" ? "application/pdf" : "application/octet-stream");
+  let result;
+  try {
+    result = await get(pathname, { access: "private" });
+  } catch (err) {
+    console.error("Blob download failed:", err?.message || err);
+    res.status(404).json({ error: "The file for this order is not available yet." });
+    return;
+  }
+
+  if (!result || result.statusCode !== 200 || !result.stream) {
+    res.status(404).json({ error: "The file for this order is not available yet." });
+    return;
+  }
+
+  const filename = downloadFileName(data.file);
+  res.setHeader("Content-Type", contentTypeForFile(data.file));
   res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
-  createReadStream(filePath).pipe(res);
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  if (result.blob?.size) res.setHeader("Content-Length", String(result.blob.size));
+
+  await pipeline(Readable.fromWeb(result.stream), res);
 }

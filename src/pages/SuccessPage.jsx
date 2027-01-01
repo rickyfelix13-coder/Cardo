@@ -42,13 +42,14 @@ export default function SuccessPage() {
             {order.tier ? ` · ${order.tier}` : ""} is paid
             {order.email ? ` for ${order.email}` : ""}.
           </p>
+          <p className="notice">
+            {order.deliveryQueued
+              ? "Check your email for your download link."
+              : "We'll email your files shortly."}
+          </p>
           {order.filesReady && order.downloadUrl ? (
             <a className="btn btn-primary" href={order.downloadUrl}>Download your file</a>
-          ) : (
-            <p className="notice">
-              Your payment went through. The download file for this order is not on the server yet, so it cannot be emailed or downloaded automatically. Keep your Stripe receipt. The producer still needs to upload the beat files and connect delivery email.
-            </p>
-          )}
+          ) : null}
         </div>
       )}
       <p><Link to="/">Back to the beat store</Link></p>

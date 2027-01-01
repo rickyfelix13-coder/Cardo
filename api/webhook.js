@@ -1,7 +1,7 @@
 import Stripe from "stripe";
 import { beatFileName } from "./_lib/catalog.js";
 import { sendEmail } from "./_lib/email.js";
-import { beatPath, fileReady, guidePath } from "./_lib/files.js";
+import { beatFileReady, guideFileReady } from "./_lib/files.js";
 import { siteUrl } from "./_lib/http.js";
 import { signDownload } from "./_lib/tokens.js";
 
@@ -62,34 +62,42 @@ async function deliverOrder(session, req) {
   let title = "your order";
 
   if (product === "guide") {
-    ready = fileReady(guidePath());
+    ready = await guideFileReady();
     file = "guide";
     title = "The Discipline Blueprint";
   } else if (session.metadata?.beatId && session.metadata?.tier) {
-    ready = fileReady(beatPath(session.metadata.beatId, session.metadata.tier));
+    ready = await beatFileReady(session.metadata.beatId, session.metadata.tier);
     file = beatFileName(session.metadata.beatId, session.metadata.tier);
     title = `${session.metadata.beatTitle || "Beat"} (${session.metadata.tier})`;
   }
-
-  if (!email) return;
 
   if (!ready) {
     if (process.env.OWNER_EMAIL) {
       await sendEmail({
         to: process.env.OWNER_EMAIL,
         subject: `Paid order needs files: ${title}`,
-        text: `A paid order came in for ${title}. Buyer email: ${email}. Session: ${session.id}. Upload the file and send it to the buyer.`,
+        text: `A paid order came in for ${title}. Buyer email: ${email || "unknown"}. Session: ${session.id}. Upload the file and send it to the buyer.`,
       });
     }
     return;
   }
 
+  if (!email) return;
+
   const token = signDownload({ sessionId: session.id, file, exp });
   if (!token) return;
 
-  await sendEmail({
+  const sent = await sendEmail({
     to: email,
     subject: `Your CardoESC download: ${title}`,
     text: `Thanks for your order.\n\nDownload ${title}:\n${origin}/api/download?token=${encodeURIComponent(token)}\n\nThis link expires in 72 hours. You can also open ${origin}/success?session_id=${session.id}\n`,
   });
+
+  if (!sent.sent && process.env.OWNER_EMAIL) {
+    await sendEmail({
+      to: process.env.OWNER_EMAIL,
+      subject: `Paid order email failed: ${title}`,
+      text: `The download email for ${title} did not send. Buyer email: ${email}. Session: ${session.id}.`,
+    });
+  }
 }

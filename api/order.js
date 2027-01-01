@@ -1,6 +1,6 @@
 import Stripe from "stripe";
 import { beatFileName } from "./_lib/catalog.js";
-import { beatPath, fileReady, guidePath } from "./_lib/files.js";
+import { beatFileReady, emailConfigured, guideFileReady } from "./_lib/files.js";
 import { send } from "./_lib/http.js";
 import { signDownload } from "./_lib/tokens.js";
 
@@ -29,9 +29,10 @@ export default async function handler(req, res) {
     const email = session.customer_details?.email || session.customer_email || null;
     const exp = Date.now() + 1000 * 60 * 60 * 24;
     const product = session.metadata?.product;
+    const canEmail = emailConfigured();
 
     if (product === "guide") {
-      const ready = fileReady(guidePath());
+      const ready = await guideFileReady();
       const token = ready ? signDownload({ sessionId, file: "guide", exp }) : null;
       return send(res, 200, {
         paid: true,
@@ -40,7 +41,8 @@ export default async function handler(req, res) {
         email,
         filesReady: ready,
         downloadUrl: token ? `/api/download?token=${encodeURIComponent(token)}` : null,
-        emailed: false,
+        emailConfigured: canEmail,
+        deliveryQueued: Boolean(ready && canEmail && email),
       });
     }
 
@@ -51,7 +53,7 @@ export default async function handler(req, res) {
       return send(res, 400, { error: "This checkout session is missing license details." });
     }
 
-    const ready = fileReady(beatPath(beatId, tier));
+    const ready = await beatFileReady(beatId, tier);
     const token = ready ? signDownload({ sessionId, file: beatFileName(beatId, tier), exp }) : null;
 
     return send(res, 200, {
@@ -63,8 +65,8 @@ export default async function handler(req, res) {
       email,
       filesReady: ready,
       downloadUrl: token ? `/api/download?token=${encodeURIComponent(token)}` : null,
-      emailed: false,
-      emailConfigured: Boolean(process.env.RESEND_API_KEY && process.env.DELIVERY_FROM_EMAIL),
+      emailConfigured: canEmail,
+      deliveryQueued: Boolean(ready && canEmail && email),
     });
   } catch (err) {
     console.error("Order lookup error:", err);
