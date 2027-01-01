@@ -1,12 +1,13 @@
 import { BEATS, LICENSE } from "../data/beats";
 
-export default function BeatStore({ playingId, onPlay, onBuy }) {
+export default function BeatStore({ playingId, onPlay, onBuy, exclusivesEnabled = false }) {
   return (
     <section className="section" id="beats">
       <p className="eyebrow">Beat store</p>
       <h2>10 beats ready to lease</h2>
       <p className="lede">
-        Press play to preview. Lease is ${LICENSE.lease.price.toFixed(2)}. Exclusive is ${LICENSE.exclusive.price.toFixed(2)}.
+        Press play to preview. A lease is ${LICENSE.lease.price.toFixed(2)}.
+        {exclusivesEnabled ? ` Exclusive is $${LICENSE.exclusive.price.toFixed(2)}.` : ""}
       </p>
       <div className="beat-list">
         {BEATS.map((beat) => {
@@ -28,7 +29,7 @@ export default function BeatStore({ playingId, onPlay, onBuy }) {
               </div>
               <div className="price-stack">
                 <strong>Lease ${LICENSE.lease.price.toFixed(2)}</strong>
-                <span className="muted">Exclusive ${LICENSE.exclusive.price.toFixed(2)}</span>
+                {exclusivesEnabled ? <span className="muted">Exclusive ${LICENSE.exclusive.price.toFixed(2)}</span> : null}
               </div>
               <div className="row-actions">
                 <button className="btn btn-primary" type="button" onClick={() => onBuy(beat)}>

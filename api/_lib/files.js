@@ -58,7 +58,7 @@ export function downloadFileName(file) {
 }
 
 export function freeBeatUrl() {
-  return process.env.FREE_BEAT_URL || "/downloads/PLACEHOLDER-REPLACE-WITH-FREE-TAGGED-BEAT.txt";
+  return process.env.FREE_BEAT_URL || "";
 }
 
 export function emailConfigured() {

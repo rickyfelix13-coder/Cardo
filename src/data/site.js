@@ -2,7 +2,7 @@ export const SITE = {
   name: "CardoESC",
   legalName: "Ricardo Felix",
   domain: "https://www.cardoesc.com",
-  tagline: "Trap, drill, and type beats. Lease or buy exclusive.",
+  tagline: "Trap, drill, and type beats. Lease a beat and record.",
   traktrain: "https://traktrain.com/cardoesc",
   traktrainWidget: "https://traktrain.com/widget/20759",
   youtube: "https://www.youtube.com/channel/UCiTg1TUTZ6G9PZaHD-uLxEw",

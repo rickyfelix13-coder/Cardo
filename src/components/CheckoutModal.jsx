@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { LICENSE } from "../data/beats";
 
-export default function CheckoutModal({ beat, onClose }) {
+export default function CheckoutModal({ beat, onClose, exclusivesEnabled = false }) {
   const [tier, setTier] = useState("lease");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const selected = LICENSE[tier];
+  const options = exclusivesEnabled ? Object.values(LICENSE) : [LICENSE.lease];
+  const selected = LICENSE[tier] || LICENSE.lease;
 
   async function pay() {
     setLoading(true);
@@ -39,9 +40,13 @@ export default function CheckoutModal({ beat, onClose }) {
       >
         <p className="eyebrow">License</p>
         <h2 id="checkout-title">{beat.title}</h2>
-        <p className="muted">Choose Lease or Exclusive, then pay securely with Stripe.</p>
-        <div className="license-grid">
-          {Object.values(LICENSE).map((option) => (
+        <p className="muted">
+          {exclusivesEnabled
+            ? "Choose Lease or Exclusive, then pay securely with Stripe."
+            : "Lease this beat, then pay securely with Stripe."}
+        </p>
+        <div className={`license-grid ${exclusivesEnabled ? "" : "single"}`}>
+          {options.map((option) => (
             <button
               key={option.id}
               type="button"

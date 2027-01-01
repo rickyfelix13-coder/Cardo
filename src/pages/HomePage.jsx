@@ -6,18 +6,20 @@ import EmailSignup from "../components/EmailSignup";
 import PlayerBar from "../components/PlayerBar";
 import { SITE } from "../data/site";
 import { TYPE_BEATS } from "../data/typeBeats";
+import { useStoreConfig } from "../lib/config";
 import { setPageMeta } from "../lib/seo";
 
 export default function HomePage() {
   const [current, setCurrent] = useState(null);
   const [playing, setPlaying] = useState(false);
   const [checkout, setCheckout] = useState(null);
+  const config = useStoreConfig();
 
   useEffect(() => {
     setPageMeta({
       title: "CardoESC Beats | Lease Trap and Type Beats",
       description:
-        "CardoESC beat store. Preview 10 beats, lease for $29.99 or buy exclusive for $149.99. Full catalog on Traktrain.",
+        "CardoESC beat store. Preview 10 beats and lease for $29.99. Full catalog on Traktrain.",
       path: "/",
     });
   }, []);
@@ -37,7 +39,7 @@ export default function HomePage() {
         <p className="eyebrow">Producer · {SITE.legalName}</p>
         <h1>CardoESC beats, ready to record.</h1>
         <p className="lede">
-          Preview a beat, then choose a Lease or Exclusive license. The full MP3 catalog lives on Traktrain.
+          Preview a beat, then lease it for $29.99. The full MP3 catalog lives on Traktrain.
         </p>
         <div className="hero-actions">
           <a className="btn btn-primary" href="#beats">Browse beats</a>
@@ -46,13 +48,18 @@ export default function HomePage() {
       </section>
 
       <div className="wrap">
-        <BeatStore playingId={playing ? current?.id : null} onPlay={handlePlay} onBuy={setCheckout} />
+        <BeatStore
+          playingId={playing ? current?.id : null}
+          onPlay={handlePlay}
+          onBuy={setCheckout}
+          exclusivesEnabled={config.exclusivesEnabled}
+        />
 
         <section className="section">
           <p className="eyebrow">More beats</p>
           <h2>Full Catalog</h2>
           <p className="lede">
-            49+ MP3 leases are listed on the CardoESC Traktrain store. This site keeps the 10 beats above, plus exclusive licenses.
+            49+ MP3 leases are listed on the CardoESC Traktrain store. This site keeps the 10 beats above, ready to lease.
           </p>
           <div className="hero-actions">
             <Link className="btn btn-primary" to="/catalog">Open Full Catalog</Link>
@@ -77,9 +84,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section">
-          <EmailSignup />
-        </section>
+        {config.freeBeatSignup ? (
+          <section className="section">
+            <EmailSignup />
+          </section>
+        ) : null}
       </div>
 
       <PlayerBar
@@ -87,7 +96,13 @@ export default function HomePage() {
         playing={playing}
         onToggle={() => setPlaying((value) => !value)}
       />
-      {checkout && <CheckoutModal beat={checkout} onClose={() => setCheckout(null)} />}
+      {checkout && (
+        <CheckoutModal
+          beat={checkout}
+          exclusivesEnabled={config.exclusivesEnabled}
+          onClose={() => setCheckout(null)}
+        />
+      )}
     </>
   );
 }

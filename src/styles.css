@@ -365,6 +365,10 @@ h3 {
   margin: 20px 0;
 }
 
+.license-grid.single {
+  grid-template-columns: 1fr;
+}
+
 .choice {
   text-align: left;
   padding: 16px;
@@ -482,6 +486,10 @@ h3 {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 24px;
+}
+
+.footer-grid.two {
+  grid-template-columns: 1.4fr 1fr;
 }
 
 .footer-grid h2 {

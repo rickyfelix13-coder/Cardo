@@ -1,5 +1,6 @@
 import Stripe from "stripe";
 import { getBeat, LICENSE_COPY, PRICES } from "./_lib/catalog.js";
+import { exclusivesEnabled } from "./_lib/config.js";
 import { readJson, send, siteUrl } from "./_lib/http.js";
 
 export default async function handler(req, res) {
@@ -14,7 +15,10 @@ export default async function handler(req, res) {
     const beat = getBeat(body.beatId);
     const tier = body.tier === "exclusive" ? "exclusive" : body.tier === "lease" ? "lease" : null;
     if (!beat || !tier) {
-      return send(res, 400, { error: "Choose a beat and a Lease or Exclusive license." });
+      return send(res, 400, { error: exclusivesEnabled() ? "Choose a beat and a Lease or Exclusive license." : "Choose a beat and a Lease license." });
+    }
+    if (tier === "exclusive" && !exclusivesEnabled()) {
+      return send(res, 400, { error: "Exclusive licenses are not available yet." });
     }
   }
 
@@ -51,7 +55,10 @@ export default async function handler(req, res) {
       const beat = getBeat(body.beatId);
       const tier = body.tier === "exclusive" ? "exclusive" : body.tier === "lease" ? "lease" : null;
       if (!beat || !tier) {
-        return send(res, 400, { error: "Choose a beat and a Lease or Exclusive license." });
+        return send(res, 400, { error: "Choose a beat and a Lease license." });
+      }
+      if (tier === "exclusive" && !exclusivesEnabled()) {
+        return send(res, 400, { error: "Exclusive licenses are not available yet." });
       }
 
       const price = PRICES[tier];
