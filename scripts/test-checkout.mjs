@@ -9,6 +9,7 @@ function assert(condition, message) {
 }
 
 assert(getBeat("throw-it-in")?.title === "Throw It In", "known beat");
+assert(getBeat("escargo")?.title === "Escargo", "featured beat");
 assert(getBeat("not-a-beat") === null, "unknown beat rejected");
 assert(PRICES.lease === 29.99, "lease price");
 assert(PRICES.exclusive === 149.99, "exclusive price");
@@ -18,7 +19,7 @@ const token = signDownload({ sessionId: "cs_test_123", file: "throw-it-in-lease.
 assert(verifyDownload(token)?.file === "throw-it-in-lease.mp3", "download token verifies");
 assert(verifyDownload("bad-token") === null, "bad token rejected");
 
-const slugs = ["throw-it-in", "plane-site", "need-you", "i-know", "goonies", "comeback", "blue-work", "blow-it-off", "2030-sound", "turkish"];
+const slugs = ["escargo", "dirty-strings", "good-cop", "omen", "napalm", "trumpet-flower", "divine", "garden-roses", "coconut-beach", "monte-carlo", "throw-it-in", "plane-site", "need-you", "i-know", "goonies", "comeback", "blue-work", "blow-it-off", "2030-sound", "turkish"];
 for (const slug of slugs) {
   assert(beatBlobPath(slug, "lease") === `beats/${slug}-lease.mp3`, `lease path ${slug}`);
   assert(beatBlobPath(slug, "exclusive") === `beats/${slug}-exclusive.zip`, `exclusive path ${slug}`);

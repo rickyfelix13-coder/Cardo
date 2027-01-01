@@ -1,19 +1,38 @@
-import { BEATS, LICENSE } from "../data/beats";
+import { LICENSE } from "../data/beats";
 
-export default function BeatStore({ playingId, onPlay, onBuy, exclusivesEnabled = false }) {
+export default function BeatStore({
+  beats,
+  playingId,
+  onPlay,
+  onBuy,
+  exclusivesEnabled = false,
+  eyebrow = "Beat store",
+  title = "10 beats ready to lease",
+  lede,
+  sectionId = "beats",
+  compact = false,
+}) {
   return (
-    <section className="section" id="beats">
-      <p className="eyebrow">Beat store</p>
-      <h2>10 beats ready to lease</h2>
+    <section className={`section ${compact ? "compact-store" : ""}`} id={sectionId}>
+      <p className="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
       <p className="lede">
-        Press play to preview. A lease is ${LICENSE.lease.price.toFixed(2)}.
-        {exclusivesEnabled ? ` Exclusive is $${LICENSE.exclusive.price.toFixed(2)}.` : ""}
+        {lede || (
+          <>
+            Press play to preview. A lease is ${LICENSE.lease.price.toFixed(2)}.
+            {exclusivesEnabled ? ` Exclusive is $${LICENSE.exclusive.price.toFixed(2)}.` : ""}
+          </>
+        )}
       </p>
       <div className="beat-list">
-        {BEATS.map((beat) => {
+        {beats.map((beat) => {
           const playing = playingId === beat.id;
           return (
-            <article className="beat-card" key={beat.id}>
+            <article
+              className={`beat-card ${beat.cover ? "has-cover" : ""}`}
+              key={beat.id}
+              style={beat.cover ? { "--cover": `url(${beat.cover})` } : undefined}
+            >
               <button
                 className="play-btn"
                 type="button"
@@ -25,7 +44,12 @@ export default function BeatStore({ playingId, onPlay, onBuy, exclusivesEnabled 
               </button>
               <div>
                 <h3 className="beat-title">{beat.title}</h3>
-                <p className="beat-meta">{beat.bpm} BPM · {beat.duration}</p>
+                <p className="beat-meta">
+                  {beat.bpm} BPM
+                  {beat.key ? ` · ${beat.key}` : ""}
+                  {beat.mood ? ` · ${beat.mood}` : ""}
+                  {beat.preview ? " · 60s preview" : ` · ${beat.duration}`}
+                </p>
               </div>
               <div className="price-stack">
                 <strong>Lease ${LICENSE.lease.price.toFixed(2)}</strong>
