@@ -9,7 +9,7 @@ export default function Header() {
     <header className="site-header">
       <div className="wrap header-inner">
         <NavLink className="brand" to="/" onClick={() => setOpen(false)}>
-          {SITE.name}
+          CardoESC
         </NavLink>
         <button
           className="menu-btn"

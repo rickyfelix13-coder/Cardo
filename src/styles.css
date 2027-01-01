@@ -12,10 +12,13 @@
   --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
   --radius: 16px;
   --header: 72px;
-  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
   color: var(--text);
   background: var(--bg);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 *,
@@ -98,10 +101,12 @@ input {
 .brand {
   color: var(--text);
   text-decoration: none;
-  font-family: Syne, sans-serif;
-  font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: 0.02em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.7rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .nav {
@@ -173,18 +178,33 @@ input {
 
 h1,
 h2,
-h3 {
-  font-family: Syne, sans-serif;
-  line-height: 1.1;
+h3,
+.beat-title,
+.player-inner strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   margin: 0 0 12px;
 }
 
+h1,
+h2,
+h3 {
+  line-height: 1.05;
+}
+
 h1 {
-  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 0.98;
 }
 
 h2 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.45rem;
 }
 
 .lede,
@@ -194,7 +214,8 @@ h2 {
 
 .lede {
   max-width: 62ch;
-  font-size: 1.15rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
 }
 
 .hero-actions,
@@ -278,7 +299,8 @@ h2 {
 
 .beat-title {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.45rem;
+  line-height: 1.05;
 }
 
 .beat-meta {
@@ -463,7 +485,15 @@ h2 {
 }
 
 .footer-grid h2 {
-  font-size: 1rem;
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.player-inner strong {
+  display: block;
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.05;
 }
 
 .footer-grid ul {
