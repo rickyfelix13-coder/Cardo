@@ -1,0 +1,29 @@
+PLACEHOLDER — PAID BEAT FILES GO HERE
+
+Upload one file per license, using these names:
+
+Lease MP3:
+  throw-it-in-lease.mp3
+  plane-site-lease.mp3
+  need-you-lease.mp3
+  i-know-lease.mp3
+  goonies-lease.mp3
+  comeback-lease.mp3
+  blue-work-lease.mp3
+  blow-it-off-lease.mp3
+  2030-sound-lease.mp3
+  turkish-lease.mp3
+
+Exclusive ZIP (WAV + stems):
+  throw-it-in-exclusive.zip
+  plane-site-exclusive.zip
+  need-you-exclusive.zip
+  i-know-exclusive.zip
+  goonies-exclusive.zip
+  comeback-exclusive.zip
+  blue-work-exclusive.zip
+  blow-it-off-exclusive.zip
+  2030-sound-exclusive.zip
+  turkish-exclusive.zip
+
+These files stay private. Buyers only get a download link after Stripe confirms payment.

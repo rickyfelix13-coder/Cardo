@@ -1,0 +1,10 @@
+PLACEHOLDER — FREE TAGGED BEAT NOT UPLOADED YET
+
+This file is a stand-in for the free CardoESC tagged beat.
+Replace it with the real MP3, then set FREE_BEAT_URL to that file.
+
+Suggested path:
+  public/downloads/cardoesc-free-tagged-beat.mp3
+
+Then set:
+  FREE_BEAT_URL=/downloads/cardoesc-free-tagged-beat.mp3

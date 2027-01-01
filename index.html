@@ -3,21 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Cardo</title>
-  <meta name="theme-color" content="#080806" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Cardo" />
+  <title>CardoESC Beats | Lease Trap and Type Beats</title>
+  <meta name="description" content="CardoESC beat store. Preview 10 beats, lease for $29.99 or buy exclusive for $149.99. Full catalog on Traktrain." />
+  <meta name="theme-color" content="#101114" />
+  <link rel="canonical" href="https://www.cardoesc.com/" />
+  <meta property="og:site_name" content="CardoESC" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CardoESC Beats | Lease Trap and Type Beats" />
+  <meta property="og:description" content="CardoESC beat store. Preview 10 beats, lease for $29.99 or buy exclusive for $149.99. Full catalog on Traktrain." />
+  <meta property="og:url" content="https://www.cardoesc.com/" />
+  <meta property="og:image" content="https://www.cardoesc.com/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CardoESC Beats | Lease Trap and Type Beats" />
+  <meta name="twitter:description" content="CardoESC beat store. Preview 10 beats, lease for $29.99 or buy exclusive for $149.99. Full catalog on Traktrain." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js');
-      });
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((reg) => reg.unregister()));
+    }
+    if (window.caches) {
+      caches.keys().then((keys) => keys.forEach((key) => caches.delete(key)));
     }
   </script>
 </body>
